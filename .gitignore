@@ -1,0 +1,63 @@
+# =========================================
+# 🐍 PYTHON
+# =========================================
+# Bytecode e cache
+__pycache__/
+*.py[cod]
+*$py.class
+# Ambiente virtual
+venv/
+env/
+.venv/
+# Arquivos temporários
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.bak
+*.swp
+# =========================================
+# 🧱 FLASK / DJANGO / WEB
+# =========================================
+instance/
+uploads/
+staticfiles/
+*.db
+*.sqlite3
+# =========================================
+# 🔒 VARIÁVEIS DE AMBIENTE
+# =========================================
+.env
+.env.local
+.env.*.local
+# =========================================
+# 🧪 TESTES
+# =========================================
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+*.pytest_cache/
+.pytest_cache/
+tests/__pycache__/
+# =========================================
+# 🧠 IDEs E EDITORES
+# =========================================
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+# =========================================
+# 📦 DEPENDÊNCIAS E BUILD
+# =========================================
+# Build e distribuição
+build/
+dist/
+*.egg-info/
+.eggs/
+MANIFEST
+pip-wheel-metadata/

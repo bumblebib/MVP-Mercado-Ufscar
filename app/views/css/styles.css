@@ -1,0 +1,319 @@
+.flash-container{
+    width: 50%;
+    margin: 10px auto;
+}
+
+.flash-message{
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.flash-message.success{
+    background: #d4edda;
+    color: #155724;
+}
+
+.flash-message.error{
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.login-container {
+    width: 60%;
+    height: 60vh;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.30);
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    width: 60%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 95%;
+    height: 25px;
+    padding: 2%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login-button {
+    background-color: #296FF3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    height: 50px;
+    padding: 8px;
+}
+
+.login-button:hover {
+    background-color: #003e8a;
+}
+
+.esqueceu-senha{
+    text-decoration: none;
+    color: blue;
+    font-size: 13px;
+    padding: 6%;
+}
+
+.mensagem{
+    padding: 2% 5%;
+    font-weight: bold;
+}
+
+.container-dashboard{
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-evenly;
+
+}
+
+.card-dashboard{
+    width: 210px;
+    height: 210px;
+    background-color: whitesmoke;
+    border-radius: 10px;
+    text-align: center;
+    padding: 2%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    text-decoration: none;
+    color: #464646;
+}
+
+.card-dashboard:hover{
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.30);
+}
+
+.card-dashboard img{
+    width: 50%;
+}
+
+.titulo-card{
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.page-title{
+    text-align: center;
+    margin: 3% auto;
+}
+
+.table-container{
+    width: 70%;
+    margin: 0 auto 20px auto;
+    background-color: whitesmoke;
+    padding: 2%;
+    border-radius: 10px;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.30);
+}
+
+.table-container .vertical-scroll {
+    overflow: auto;
+    width: 95%;
+    margin: 0 auto;
+}
+
+table{
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+table th{
+    min-width: 95px;
+    text-align: left;
+}
+
+table tr {
+    border-bottom: 1px solid #CCCC;
+}
+
+thead{
+    border-top: 1px solid #CCCC;
+}
+
+table th, td{
+    padding: 10px;
+}
+
+.search-container{
+    display: flex;
+    margin-bottom: 5px;
+}
+
+.search-container input, button{
+    height: 45px;
+    border: none;
+    cursor: pointer;
+}
+
+.search-container input, button:focus{
+    border: none;
+    outline: none;
+}
+
+.search-container input[type="text"]{
+    border-radius: 5px 0px 0px 5px;
+    padding-left: 2%;
+    border-top: 1px solid #B7B7B7;
+    border-bottom: 1px solid #B7B7B7;
+    border-left: 1px solid #B7B7B7;
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    color: #737272;
+}
+
+.search-container button{
+    border-radius: 0px 5px 5px 0px;
+    width: 50px;
+    height: 49px;
+    border-top: 1px solid #B7B7B7;
+    border-bottom: 1px solid #B7B7B7;
+    border-right: 1px solid #B7B7B7;
+}
+
+.transaction-form{
+    width: 90%;
+    margin: 0 auto;
+}
+
+.transaction-form .input-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 3%;
+}
+
+.transaction-form label{
+    display: flex;
+    flex-direction: column;
+    width: 310px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.transaction-form label input, select{
+    height: 45px;
+    margin-top: 3%;
+    border: 1px solid #9C9C9C;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    padding-left: 5%;
+}
+
+.transaction-form label input:focus, select:focus{
+    border: 1px solid #9C9C9C;
+    outline: none;
+}
+
+.transaction-form button{
+    background-color: #296FF3;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.30);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    width: 70%;
+    margin: 5% auto;
+}
+
+.btn-container{
+    display: flex;
+    justify-content: flex-start;
+    margin: 14px auto;
+    width: 90%;
+    gap: 5%;
+}
+
+.btn-mov{
+    width: 225px;
+    height: 25px;
+    padding: 2%;
+    background-color: #E8E7E7FF;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.30);
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border-radius: 5px;
+}
+
+.btn-mov:hover{
+    background-color: #cacaca;
+}
+
+.btn-mov img{
+    width: 32px;
+}
+
+#filtro-form{
+    width: 90%;
+    margin: 14px auto;
+}
+
+.fora-da-validade{
+    color: #f35757;
+    font-weight: 500;
+}
+
+#filtro-form label{
+    color: #8f8f8f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#filtro-form input[type="checkbox"]{
+    outline: none;
+    border: 1px solid #8f8f8f;
+}
+
+.options-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.btn-relatorio{
+    font-size: 15px;
+    color: whitesmoke;
+    font-weight: bold;
+    height: 49px;
+    width: 230px;
+    background-color: #5d7eff;
+    border-radius: 5px;
+}

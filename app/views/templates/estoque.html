@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %} Estoque {% endblock %}
+{% from "components/table.html" import render_table %}
+{% block content %}
+    <h1 class="page-title">Controle de Estoque</h1>
+    <div class="table-container">
+        <div class="btn-container">
+            <a href="{{  url_for('movimentacao', tipo="entrada") }}" class="btn-mov">
+                <img src="{{ url_for('static', filename='img/entrada.png') }}" alt="">
+                Registrar Entrada
+            </a>
+            <a href="{{  url_for('movimentacao', tipo="saida") }}" class="btn-mov">
+                <img src="{{ url_for('static', filename='img/saida.png') }}" alt="">
+                Registrar Saída
+            </a>
+        </div>
+
+        <form method="GET" action="{{ url_for('estoque') }}" id="filtro-form">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" value="{{ request.args.get('search', '') }}"/>
+                <button type="submit"><i class="fa fa-search"></i></button>
+            </div>
+
+            <label for="prod-validade">
+                <input type="checkbox" name="prod_validade" id="prod-validade"
+                        {% if request.args.get('prod_validade') %} checked {% endif %}
+                       onchange="document.getElementById('filtro-form').submit();"
+                >
+                Produtos próximos da validade
+            </label>
+        </form>
+
+        <div class="vertical-scroll">
+        {{ render_table(headers, produtos) }}
+        </div>
+    </div>
+{% endblock %}

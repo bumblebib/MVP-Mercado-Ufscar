@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} Dashboard {% endblock %}
+{% block content %}
+    <p class="mensagem">
+        Bem-vindo ao Sistema de Controle de Estoque – Mercado UFSCar!<br>
+        Escolha uma das opções abaixo para começar.
+    </p>
+
+    <div class="container-dashboard">
+        <a href="{{ url_for('estoque') }}" class="card-dashboard">
+            <img src="{{ url_for('static', filename='img/estoque.png') }}">
+            <p class="titulo-card">Controle de Estoque</p>
+        </a>
+
+        <a href="{{ url_for('usuarios') }}" class="card-dashboard">
+            <img src="{{ url_for('static', filename='img/usuarios.png') }}">
+            <p class="titulo-card">Usuários e Permissões</p>
+        </a>
+
+        <a href="{{ url_for('relatorios') }}" class="card-dashboard">
+            <img src="{{ url_for('static', filename='img/relatorios.png') }}">
+            <p class="titulo-card">Relatorios</p>
+        </a>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %} Relatórios {% endblock %}
+{% from "components/table.html" import render_table %}
+{% block content %}
+    <h1 class="page-title">Relatório de Movimentação</h1>
+    <div class="table-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                </div>
+                    {% endfor %}
+                </div>
+          {% endif %}
+        {% endwith %}
+        <form method="GET" action="{{ url_for('relatorios') }}" id="filtro-form">
+            <div class="options-container">
+                <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" value="{{ request.args.get('search', '') }}"/>
+                <button type="submit"><i class="fa fa-search"></i></button>
+                </div>
+
+                {% set opcao_relatorio = 1 if request.args.get('prod_validade') else 0 %}
+                <div class="download-btn">
+                    <a href="{{ url_for('relatorio', opcao=opcao_relatorio) }}">
+                        <button type="button" class="btn-relatorio">
+                            ⬇️ Baixar relatório
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+
+            <label for="prod-validade">
+                <input type="checkbox" name="prod_validade" id="prod-validade"
+                        {% if request.args.get('prod_validade') %} checked {% endif %}
+                       onchange="document.getElementById('filtro-form').submit();"
+                >
+                Produtos próximos da validade
+            </label>
+        </form>
+
+        <div class="vertical-scroll">
+                {{ render_table(headers, movimentacoes) }}
+        </div>
+    </div>
+{% endblock %}

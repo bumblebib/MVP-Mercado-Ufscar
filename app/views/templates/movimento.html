@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} Movimento {{ tipo|capitalize }} {% endblock %}
+{% block content %}
+    <h1 class="page-title">Registrar {{ tipo|capitalize }}</h1>
+    <div class="table-container">
+        <form method="POST" action="{{ url_for('movimentacao', tipo=tipo)}}" class="transaction-form">
+
+            <div class="input-container">
+                <label for="produtoSelect">Produto
+                    <select id="produtoSelect" name="produto" required>
+                        <option value="Selecione..." data-preco="Selecione um produto">Selecione...</option>
+                        {% for dado in dados %}
+                         <option
+                                 value="{{ dado['id_produto'] }}"
+                                 data-preco="{{ dado['valor_unitario'] }}"
+                         >{{ dado['id_produto'] }} - {{ dado['nome_produto'] }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label for="preco">Valor Unitário
+                    <input type="text" id="preco" name="preco" disabled placeholder="Selecione um produto">
+                </label>
+            </div>
+
+            <div class="input-container">
+                <label for="qtd">Quantidade
+                    <input type="number" name="qtd" id="qtd" required>
+                </label>
+
+                <label for="obs">Observação
+                    <input type="text" name="obs" id="obs">
+                </label>
+            </div>
+
+            <button type="submit">Confirmar {{ tipo|capitalize }}</button>
+
+        </form>
+    </div>
+
+{% endblock %}

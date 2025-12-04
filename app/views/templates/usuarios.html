@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %} Usuários {% endblock %}
+{% from "components/table.html" import render_table %}
+{% block content %}
+    <h1 class="page-title">Gerenciamento de Usuários</h1>
+    <div class="table-container">
+        <form method="GET" action="{{ url_for('estoque') }}" id="filtro-form">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" value="{{ request.args.get('search', '') }}"/>
+                <button type="submit"><i class="fa fa-search"></i></button>
+            </div>
+        </form>
+        <div class="vertical-scroll">
+            {{ render_table(headers, usuarios) }}
+        </div>
+    </div>
+
+{% endblock %}
